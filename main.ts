@@ -1,3 +1,11 @@
+// Ember Clash — the hand-in runner for this two-player fighting game entry.
+// It gathers the playable files in game/ and the cover shots in screenshots/,
+// places copies of both under /output, and asks the bundled make.fun helper to
+// write dossier.json, the summary the judges read for this entry.
+// Before writing, it checks the bundle against size and count limits — at most
+// four screenshots, a bounded total game size and file count, and a ceiling on
+// each path's length — so an over-large entry is refused here instead of
+// failing later. Nothing here plays the game; it only packs it up for judging.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -27,6 +35,8 @@ cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 
+// Size and count limits applied to this submission: how much text, how many
+// and how large the screenshots may be, and how many and how heavy the game files.
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game
 // files, in all, or a path under game/ over 1000 bytes: game/ counts beside /output's own 1000-entry cap, its
